@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Oscar Tuition Centre{% endblock %} | Mpendae, Zanzibar</title><link rel="icon" href="{{ url_for('static',filename='logo.jpg') }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+<header class="nv noprint"><div class="wrap"><a class="brand" href="/"><img src="{{ url_for('static',filename='logo.jpg') }}" alt="Nembo"><span>OSCAR TUITION CENTRE<small>EXCELLENCE IN EDUCATION</small></span></a>
+<nav>{% set p=request.path %}
+<a href="/" class="{{ 'on' if p=='/' }}">Nyumbani</a><a href="/kuhusu" class="{{ 'on' if p=='/kuhusu' }}">Kuhusu Sisi</a><a href="/uongozi" class="{{ 'on' if p=='/uongozi' }}">Uongozi</a>
+<a href="/matokeo" class="{{ 'on' if p=='/matokeo' }}">Matokeo</a><a href="/past-papers" class="{{ 'on' if p=='/past-papers' }}">Past Papers</a><a href="/ratiba" class="{{ 'on' if p=='/ratiba' }}">Ratiba</a>
+<a href="/chat" class="{{ 'on' if p=='/chat' }}">Chat Zone</a><a href="/ujumbe" class="{{ 'on' if p=='/ujumbe' }}">Ujumbe</a>
+{% if is_admin %}<a href="/admin" class="cta">⚙ Admin</a>{% endif %}
+{% if user %}<span class="me">{% if user.photo %}<img src="{{ url_for('picha',name=user.photo) }}">{% else %}<span class="ph"></span>{% endif %}<a href="/akaunti">{{ user.name.split()[0] }}</a><a href="/toka">Toka</a></span>
+{% else %}<a href="/ingia">Ingia</a><a href="/jiunge" class="cta">Jiunge Nasi</a>{% endif %}</nav></div></header>
+{% block hero %}{% endblock %}
+<main><div class="wrap">{% for m in get_flashed_messages() %}<div class="msg">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</div></main>
+<footer class="noprint"><div class="wrap"><div class="fg"><div><h4>Oscar Tuition Centre</h4>Excellence in Education<br>📍 {{ INFO.mahali }}</div>
+<div><h4>Wasiliana</h4>T Oscar: {{ INFO.oscar }}<br>T Shamii: {{ INFO.shamii }}<br>{{ INFO.email }}</div>
+<div><h4>Viungo</h4><a href="/kuhusu">Kuhusu Sisi</a> · <a href="/jiunge">Jiunge Nasi</a> · <a href="/ujumbe">Ujumbe</a></div></div>
+<p style="margin:18px 0 0;font-size:13px">© {{ year }} {{ INFO.jina }}. Haki zote zimehifadhiwa.</p></div></footer></body></html>

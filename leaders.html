@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Uongozi{% endblock %}
+{% block body %}<h2 class="t">Uongozi</h2><div class="ln"></div>
+{% if is_admin %}<form method="post" action="/uongozi/ongeza" enctype="multipart/form-data" class="box"><h3>Ongeza kiongozi</h3><label>Jina</label><input name="name" required><label>Cheo</label><input name="title" required><label>Picha</label><input type="file" name="photo" accept="image/*"><br><br><button class="btn">Ongeza</button></form>{% endif %}
+{% if leaders %}<div class="grid">{% for l in leaders %}<div class="card" style="text-align:center">{% if l.photo %}<img class="av" style="margin:auto" src="{{ url_for('picha',name=l.photo) }}">{% else %}<div class="av" style="margin:auto">{{ l.name[0] }}</div>{% endif %}<h3>{{ l.name }}</h3><span class="tag">{{ l.title }}</span>
+{% if is_admin %}<form method="post" action="/futa/leaders/{{ l.id }}"><button class="btn s r">Futa</button></form>{% endif %}</div>{% endfor %}</div>{% else %}<p>Viongozi wataongezwa hivi karibuni.</p>{% endif %}<br>
+<h2 class="t">Walimu</h2><div class="ln"></div>
+{% if teachers %}<div class="grid">{% for t in teachers %}<div class="card" style="text-align:center">{% if t.photo %}<img class="av" style="margin:auto" src="{{ url_for('picha',name=t.photo) }}">{% endif %}<h3>{{ t.name }}</h3><span class="tag">Mwalimu</span></div>{% endfor %}</div>{% else %}<p>Walimu watajiunga hivi karibuni.</p>{% endif %}{% endblock %}

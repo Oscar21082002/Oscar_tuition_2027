@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block hero %}<section class="hero"><div class="wrap"><div>
+<span class="chip">📢 Masomo yanaanza {{ INFO.anza }}</span>
+<h1>Msingi imara wa <em>mafanikio</em> ya mtoto wako</h1>
+<p>Walimu mahiri, masomo makini na matokeo bora. Oscar Tuition Centre, Mpendae, Zanzibar. Usajili wa 2027 umefunguliwa kwa Form 2, 3 na 4.</p>
+<a class="btn" href="/jiunge">Jiunge Nasi</a> &nbsp; <a class="btn w" href="/kuhusu">Soma Zaidi</a></div>
+<img class="logo" src="{{ url_for('static',filename='logo.jpg') }}" alt="Nembo ya Oscar Tuition Centre"></div><div class="wave"></div></section>{% endblock %}
+{% block body %}
+<div class="wrap" style="padding:0"><div class="stats"><div class="stat"><b>Tangu 2023</b>Tunawalea wanafunzi</div><div class="stat"><b>Form 1 – 4</b>Kidato cha kwanza hadi cha nne</div><div class="stat"><b>Mpendae</b>Zanzibar</div><div class="stat"><b>2027</b>Usajili umefunguliwa</div></div></div><br><br>
+<h2 class="t">Huduma Zetu Mtandaoni</h2><div class="ln"></div>
+<div class="grid">
+<a class="card" href="/matokeo"><div class="ic">📊</div><h3>Matokeo</h3>Pakua matokeo ya mwanafunzi kwa PDF.</a>
+<a class="card" href="/past-papers"><div class="ic">📚</div><h3>Past Papers</h3>Mitihani ya zamani ya kujisomea.</a>
+<a class="card" href="/ratiba"><div class="ic">🗓️</div><h3>Ratiba</h3>Ratiba ya vipindi vya wiki.</a>
+<a class="card" href="/chat"><div class="ic">💬</div><h3>Chat Zone</h3>Wasiliana na walimu, wanafunzi na wazazi.</a>
+<a class="card" href="/ujumbe"><div class="ic">✉️</div><h3>Ujumbe</h3>Tuma maoni au swali lako.</a>
+<a class="card" href="/jiunge"><div class="ic">📝</div><h3>Jiunge Nasi</h3>Jisajili kama mwalimu, mwanafunzi au mzazi.</a></div><br><br>
+<h2 class="t">Ada na Malipo</h2><div class="ln"></div>
+<div class="grid"><div class="card"><h3>Form 1</h3>TSh 20,000 kabla ya kambi<br>TSh 25,000 wakati wa kambi</div><div class="card"><h3>Form 2</h3>TSh 15,000 kabla ya kambi<br>TSh 20,000 baada ya kambi</div><div class="card"><h3>Form 3 na Form 4</h3>Wasiliana nasi kwa ada.<br><b>{{ INFO.oscar }}</b></div></div>
+{% endblock %}

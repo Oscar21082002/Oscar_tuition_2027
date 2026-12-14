@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Ujumbe{% endblock %}
+{% block body %}<h2 class="t">Ujumbe na Maoni</h2><div class="ln"></div>
+<form method="post" class="box"><label>Jina (si lazima)</label><input name="name" value="{{ user.name if user else '' }}"><label>Ujumbe wako</label><textarea name="message" rows="4" required></textarea><br><br><button class="btn">Tuma Ujumbe</button></form>
+{% if is_admin %}<h3>Ujumbe uliopokelewa</h3><div class="grid">{% for r in rows %}<div class="card"><p>{{ r.message }}</p><b>{{ r.name }}</b> <small>{{ r.created }}</small><form method="post" action="/futa/feedback/{{ r.id }}"><button class="btn s r">Futa</button></form></div>{% endfor %}</div>{% endif %}{% endblock %}

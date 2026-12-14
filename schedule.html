@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Ratiba{% endblock %}
+{% block body %}<h2 class="t">Ratiba ya Vipindi</h2><div class="ln"></div>
+{% if is_admin %}<form method="post" class="box noprint"><h3>Ongeza kipindi</h3><div class="row"><div><label>Siku</label><select name="day">{% for s in SIKU %}<option>{{ s }}</option>{% endfor %}</select></div><div><label>Muda</label><input name="time" placeholder="14:00 - 15:30" required></div><div><label>Darasa</label><select name="form">{% for k in KIDATO %}<option>{{ k }}</option>{% endfor %}</select></div></div>
+<div class="row2"><div><label>Somo</label><select name="subject">{% for s in SOMO %}<option>{{ s }}</option>{% endfor %}</select></div><div><label>Mwalimu</label><input name="teacher"></div></div><br><button class="btn">Ongeza</button></form>{% endif %}
+{% for s,items in by.items() if items %}<div class="day"><h3>{{ s }}</h3><div class="tw"><table>{% for r in items %}<tr><td width="150"><b>{{ r.time }}</b></td><td>{{ r.form }}</td><td>{{ r.subject }}</td><td>{{ r.teacher }}</td>{% if is_admin %}<td class="noprint" width="80"><form method="post" action="/futa/schedule/{{ r.id }}"><button class="btn s r">Futa</button></form></td>{% endif %}</tr>{% endfor %}</table></div></div>
+{% else %}<p>Ratiba bado haijawekwa.</p>{% endfor %}{% endblock %}

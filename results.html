@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Matokeo{% endblock %}
+{% block body %}<h2 class="t">Matokeo ya Wanafunzi</h2><div class="ln"></div>
+{% if is_admin %}<form method="post" enctype="multipart/form-data" class="box noprint"><h3>Pakia matokeo (PDF)</h3><label>Kichwa (mfano: Mtihani wa Kati Muhula 1 2027)</label><input name="title" required>
+<div class="row2"><div><label>Darasa</label><select name="form">{% for k in KIDATO %}<option>{{ k }}</option>{% endfor %}</select></div><div><label>Jina la mwanafunzi (acha tupu kama ni la darasa zima)</label><input name="student"></div></div>
+<label>Faili la PDF</label><input type="file" name="file" accept="application/pdf" required><br><br><button class="btn">Pakia</button></form>{% endif %}
+<form method="get" style="max-width:260px;margin-bottom:16px"><select name="form" onchange="this.form.submit()"><option value="">Madarasa yote</option>{% for k in KIDATO %}<option {{ 'selected' if k==f }}>{{ k }}</option>{% endfor %}</select></form>
+{% if rows %}<div class="tw"><table><tr><th>Kichwa</th><th>Darasa</th><th>Mwanafunzi</th><th>Tarehe</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.title }}</td><td>{{ r.form }}</td><td>{{ r.student or 'Darasa zima' }}</td><td>{{ r.created }}</td><td><a class="btn s b" target="_blank" href="{{ url_for('pdf',name=r.file) }}">Fungua</a> <a class="btn s" href="{{ url_for('pdf',name=r.file,pakua=1) }}">Pakua</a>
+{% if is_admin %}<form method="post" action="/futa/results/{{ r.id }}" style="display:inline" onsubmit="return confirm('Futa?')"><button class="btn s r">Futa</button></form>{% endif %}</td></tr>{% endfor %}</table></div>{% else %}<p>Hakuna matokeo yaliyopakiwa bado.</p>{% endif %}{% endblock %}

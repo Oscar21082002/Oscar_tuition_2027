@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}{% include "admin_nav.html" %}<h2 class="t">Kuita Majina (Mahudhurio)</h2><div class="ln"></div>
+<form method="get" class="row2 noprint" style="max-width:520px;margin-bottom:14px"><input type="date" name="tarehe" value="{{ day }}" onchange="this.form.submit()"><select name="form" onchange="this.form.submit()"><option value="">Madarasa yote</option>{% for k in KIDATO %}<option {{ 'selected' if k==form }}>{{ k }}</option>{% endfor %}</select></form>
+<p><span class="ok">Present: {{ cnt.present }}</span> · <span class="no">Absent: {{ cnt.absent }}</span> · <span class="wt">Excuse: {{ cnt.excuse }}</span> &nbsp; <b>{{ day }}</b></p>
+{% if sts %}<form method="post"><input type="hidden" name="tarehe" value="{{ day }}"><input type="hidden" name="form" value="{{ form }}"><input type="hidden" name="save" value="1">
+<div class="tw"><table><tr><th>#</th><th>Jina</th><th>Darasa</th><th>Present</th><th>Absent</th><th>Excuse</th></tr>
+{% for s in sts %}<tr><td>{{ loop.index }}</td><td>{{ s.name }}</td><td>{{ s.form }}</td>{% for k in ['present','absent','excuse'] %}<td><input type="radio" style="width:auto" name="s_{{ s.id }}" value="{{ k }}" {{ 'checked' if cur.get(s.id)==k }}></td>{% endfor %}</tr>{% endfor %}</table></div>
+<br><button class="btn noprint">Hifadhi mahudhurio</button> <button type="button" class="btn s noprint" onclick="window.print()">Chapisha</button></form>{% else %}<p>Hakuna wanafunzi waliosajiliwa. Anza kwenye <a href="/admin/wanafunzi">Wanafunzi na Ada</a>.</p>{% endif %}{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Jiunge Nasi{% endblock %}
+{% block body %}<h2 class="t">Jiunge Nasi</h2><div class="ln"></div>
+<form method="post" enctype="multipart/form-data" class="box">
+<label>Unajiunga kama nani?</label><div class="roles">{% for k,v in [('mwalimu','👩‍🏫 Mwalimu'),('mwanafunzi','🎓 Mwanafunzi'),('mzazi','👨‍👩‍👧 Mzazi')] %}<label><input type="radio" name="role" value="{{ k }}" required {{ 'checked' if f.get('role')==k }}><span>{{ v }}</span></label>{% endfor %}</div>
+<label>Jina kamili</label><input name="name" value="{{ f.get('name','') }}" required>
+<label>Namba ya simu</label><input name="phone" value="{{ f.get('phone','') }}" placeholder="+255XXXXXXXXX" pattern="(\+255|0)[0-9 ]{9,12}" required>
+<label>Tarehe ya kuzaliwa</label><div class="row"><select name="siku" id="d" required><option value="">Siku</option>{% for i in siku %}<option>{{ i }}</option>{% endfor %}</select>
+<select name="mwezi" id="m" required><option value="">Mwezi</option>{% for n in miezi %}<option value="{{ loop.index }}">{{ n }}</option>{% endfor %}</select>
+<select name="mwaka" id="y" required><option value="">Mwaka</option>{% for i in miaka %}<option>{{ i }}</option>{% endfor %}</select></div>
+<label>Umri (unajihesabu wenyewe)</label><input id="age" readonly placeholder="Chagua tarehe ya kuzaliwa">
+<label>Picha yako</label><input type="file" name="photo" accept="image/*" required>
+<div class="row2"><div><label>Nenosiri</label><input type="password" name="pw" minlength="6" required></div><div><label>Rudia nenosiri</label><input type="password" name="pw2" minlength="6" required></div></div>
+<br><button class="btn">Tuma Ombi</button><p style="font-size:14px;color:#556">Baada ya kutuma, msimamizi atakagua ombi lako na kulikubali au kulikataa. Una akaunti? <a href="/ingia">Ingia</a></p></form>
+<script>const g=i=>document.getElementById(i);function a(){const d=+g('d').value,m=+g('m').value,y=+g('y').value;if(!d||!m||!y)return;const t=new Date();let n=t.getFullYear()-y;if(t<new Date(t.getFullYear(),m-1,d))n--;g('age').value=n<0?'Tarehe si sahihi':n+' miaka'}['d','m','y'].forEach(i=>g(i).onchange=a)</script>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Chat Zone{% endblock %}
+{% block body %}<h2 class="t">Chat Zone</h2><div class="ln"></div><p>Eneo la mazungumzo kwa wanachama wote waliokubaliwa. Heshimu wengine.</p>
+<div class="chatbox" id="box"></div><form class="chatf" id="f"><input id="t" maxlength="500" placeholder="Andika ujumbe..." autocomplete="off" required><button class="btn">Tuma</button></form>
+<script>const me={{ user.id }},box=document.getElementById('box');let last=0;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){const r=await fetch('/chat/ujumbe?after='+last);if(!r.ok)return;const a=await r.json();if(!a.length)return;const bottom=box.scrollTop+box.clientHeight>=box.scrollHeight-40||!last;
+a.forEach(m=>{last=m.id;const d=document.createElement('div');d.className='m'+(m.uid===me?' me2':'');
+d.innerHTML=(m.photo?'<img class="ph" src="/picha/'+m.photo+'">':'<span class="ph"></span>')+'<div class="b"><small>'+esc(m.name)+' · '+m.role+' · '+m.created.slice(11)+'</small>'+esc(m.body)+'</div>';box.appendChild(d)});if(bottom)box.scrollTop=box.scrollHeight}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const t=document.getElementById('t');const b=new URLSearchParams({body:t.value});t.value='';await fetch('/chat/tuma',{method:'POST',body:b});load()};
+load();setInterval(load,3000)</script>{% endblock %}
